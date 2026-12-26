@@ -111,7 +111,15 @@ def get_db():   # iss function ka kaam yahi hai ki ye session ko open krega aur 
 
 # STEP 8 :- Create the FastAPI App
 from fastapi import FastAPI 
+from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_headers=["*"],
+    allow_methods=["*"]
+)
 
 
 # STEP 9 :- GET one student
